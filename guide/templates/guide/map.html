@@ -1,0 +1,16 @@
+{% extends 'guide/base.html' %}
+{% block title %}Mapa de la familia | ISO-Guía 29110{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'library' %}{% if family %}?familia={{ family.pk }}{% endif %}">Biblioteca</a>
+<header class="page-heading"><h1>Mapa de la familia</h1>{% if family %}<p>{{ family.description }}</p>{% endif %}</header>
+{% if family %}
+  <div class="map-root">{{ family.name }}</div>
+  <div class="map-branches">
+    {% for group in groups %}{% if group.standards %}
+      <section class="map-branch"><h2>{{ group.label }}</h2>
+        <ul>{% for norm in group.standards %}<li><a href="{% url 'standard' norm.slug %}"><span class="code">{{ norm.code }}</span><span>{{ norm.title }}</span></a></li>{% endfor %}</ul>
+      </section>
+    {% endif %}{% endfor %}
+  </div>
+{% else %}<p class="empty">No hay familias registradas.</p>{% endif %}
+{% endblock %}

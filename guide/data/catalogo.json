@@ -1,0 +1,895 @@
+{
+  "family": {
+    "name": "ISO/IEC 29110",
+    "description": "Perfiles de ciclo de vida para entidades muy pequeñas que desarrollan software o sistemas, o prestan servicios."
+  },
+  "standards": [
+    {
+      "slug": "29110-1-1",
+      "code": "29110-1-1",
+      "iso": 85337,
+      "title": "Visión general",
+      "edition": "2024",
+      "kind": "vision",
+      "access": "gratuito",
+      "purpose": "Entender la estructura de la serie y seleccionar los documentos desde el contexto de la organización.",
+      "introduction": "La visión general sitúa los perfiles de ciclo de vida en el contexto de las entidades muy pequeñas. Ayuda a distinguir los documentos que describen requisitos, los que orientan su implantación y los que se utilizan para evaluar. Es el punto de partida para elegir un conjunto de documentos acorde con el trabajo de la entidad.",
+      "audience": "Entidades muy pequeñas, clientes, evaluadores y productores de normas.",
+      "profiles": "Entrada, Básico, Intermedio y Avanzado.",
+      "contents": [
+        "Características y necesidades de una VSE",
+        "Conceptos de ciclo de vida, procesos y normalización",
+        "Taxonomía y estructura documental"
+      ],
+      "related": [
+        "29110-1-2",
+        "29110-2-1",
+        "29110-4-1"
+      ],
+      "sections": [
+        [
+          "Comprensión de la serie",
+          "VG.1",
+          "Contexto y estructura",
+          [
+            [
+              "VG.1.1",
+              "¿Está definido si se evaluará una empresa, un área o un proyecto y cuántas personas abarca?",
+              "Ficha de alcance con recuento del equipo",
+              "Gestor"
+            ],
+            [
+              "VG.1.2",
+              "¿Se ha descrito si el equipo desarrolla software, integra sistemas o presta servicios?",
+              "Descripción del trabajo y productos",
+              "Líder técnico"
+            ],
+            [
+              "VG.1.3",
+              "¿Se justificó un perfil con base en los proyectos y la forma de trabajo?",
+              "Decisión de perfil con fundamento",
+              "Gestor"
+            ],
+            [
+              "VG.1.4",
+              "¿Se identificaron las partes de la serie que conviene consultar para ese perfil?",
+              "Mapa documental del equipo",
+              "Analista"
+            ],
+            [
+              "VG.1.5",
+              "¿Puede el equipo explicar cuándo acudir a una guía, una especificación o un documento de evaluación?",
+              "Minuta de inducción con ejemplos",
+              "Equipo"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "29110-1-2",
+      "code": "29110-1-2",
+      "iso": 85338,
+      "title": "Vocabulario",
+      "edition": "2024",
+      "kind": "vision",
+      "access": "gratuito",
+      "purpose": "Unificar los términos usados al elegir un perfil y describir prácticas.",
+      "introduction": "Esta parte reúne el vocabulario compartido de la familia. Es útil cuando la organización documenta requisitos, responsabilidades o evaluaciones y las personas participantes necesitan interpretar los términos de la misma manera.",
+      "audience": "VSE, clientes, evaluadores y equipos que desarrollan guías o herramientas.",
+      "profiles": "Transversal a los grupos de perfiles.",
+      "contents": [
+        "Términos comunes de la familia",
+        "Uso de definiciones en documentos interrelacionados",
+        "Consulta del vocabulario para evaluaciones"
+      ],
+      "related": [
+        "29110-1-1",
+        "29110-2-1"
+      ],
+      "sections": [
+        [
+          "Lenguaje común",
+          "VC.1",
+          "Vocabulario del equipo",
+          [
+            [
+              "VC.1.1",
+              "¿Se ha identificado la edición vigente para resolver dudas terminológicas?",
+              "Referencia en el glosario",
+              "Analista"
+            ],
+            [
+              "VC.1.2",
+              "¿El equipo distingue un objetivo de proceso de una actividad y de una tarea?",
+              "Ejemplos anotados en el glosario",
+              "Líder técnico"
+            ],
+            [
+              "VC.1.3",
+              "¿Las especificaciones usan términos coherentes para roles y productos de trabajo?",
+              "Revisión de terminología de una especificación",
+              "Analista"
+            ],
+            [
+              "VC.1.4",
+              "¿Se registran las equivalencias en español usadas por el equipo?",
+              "Glosario bilingüe de uso interno",
+              "Equipo"
+            ],
+            [
+              "VC.1.5",
+              "¿Se registran y resuelven diferencias de interpretación con clientes o evaluadores?",
+              "Minuta con acuerdos de interpretación",
+              "Gestor"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "29110-2-1",
+      "code": "29110-2-1",
+      "iso": 62712,
+      "title": "Marco y taxonomía de perfiles",
+      "edition": "2015 · Amd 1:2022",
+      "kind": "perfiles",
+      "access": "pago",
+      "purpose": "Entender cómo se estructuran y clasifican los perfiles de la familia.",
+      "introduction": "Explica los elementos que se utilizan al definir perfiles de ciclo de vida. Sirve para interpretar el alcance de un perfil, reconocer cómo se relaciona con otras normas y documentar por qué se selecciona para un contexto.",
+      "audience": "Productores de perfiles, metodólogos y responsables de adaptación de procesos.",
+      "profiles": "Grupos genéricos y perfiles de dominio.",
+      "contents": [
+        "Estructura común de perfiles",
+        "Taxonomía y relaciones entre perfiles",
+        "Elementos para declarar conformidad"
+      ],
+      "related": [
+        "29110-1-1",
+        "29110-4-1"
+      ],
+      "sections": [
+        [
+          "Selección del perfil",
+          "MP.1",
+          "Alcance y estructura",
+          [
+            [
+              "MP.1.1",
+              "¿Se identificó el grupo de perfiles compatible con el dominio del trabajo?",
+              "Ficha de selección del grupo",
+              "Arquitecto de procesos"
+            ],
+            [
+              "MP.1.2",
+              "¿El perfil elegido indica qué entidades, proyectos y resultados cubre?",
+              "Alcance del perfil objetivo",
+              "Gestor"
+            ],
+            [
+              "MP.1.3",
+              "¿Se rastrean los procesos elegidos a una especificación publicada?",
+              "Matriz de referencia",
+              "Analista"
+            ],
+            [
+              "MP.1.4",
+              "¿Están justificadas las adaptaciones de procesos que hizo la organización?",
+              "Registro de adaptaciones",
+              "Líder técnico"
+            ],
+            [
+              "MP.1.5",
+              "¿Se sabe qué evidencia se usaría para verificar la conformidad del perfil?",
+              "Matriz de requisitos y evidencias",
+              "Evaluador"
+            ]
+          ]
+        ]
+      ],
+      "extra_url": "https://www.iso.org/standard/82492.html",
+      "extra_label": "Enmienda 1 de 2022"
+    },
+    {
+      "slug": "29110-3-1",
+      "code": "29110-3-1",
+      "iso": 71951,
+      "title": "Guía de evaluación de procesos",
+      "edition": "2020",
+      "kind": "evaluacion",
+      "access": "pago",
+      "purpose": "Preparar y realizar una evaluación de los procesos de una VSE.",
+      "introduction": "Orienta cómo organizar una revisión de procesos de acuerdo con un perfil y cómo fundamentar los resultados con información verificable. El resultado puede servir como diagnóstico interno o para que un cliente conozca las capacidades de un proveedor.",
+      "audience": "Evaluadores, responsables de procesos, clientes y VSE.",
+      "profiles": "Aplicable a los perfiles de la serie.",
+      "contents": [
+        "Propósito y alcance de una evaluación",
+        "Planificación y recopilación de evidencias",
+        "Registro y comunicación de resultados"
+      ],
+      "related": [
+        "29110-3-2",
+        "29110-4-1"
+      ],
+      "sections": [
+        [
+          "Evaluación de procesos",
+          "EP.1",
+          "Preparar y ejecutar",
+          [
+            [
+              "EP.1.1",
+              "¿Se acordaron objetivos, alcance y perfil de la evaluación?",
+              "Acuerdo de evaluación",
+              "Evaluador"
+            ],
+            [
+              "EP.1.2",
+              "¿Se identificaron responsables, fuentes de evidencia y calendario?",
+              "Plan de evaluación",
+              "Evaluador"
+            ],
+            [
+              "EP.1.3",
+              "¿Las entrevistas y documentos revisados quedan vinculados a los criterios?",
+              "Registro de entrevistas y matriz de evidencias",
+              "Equipo evaluador"
+            ],
+            [
+              "EP.1.4",
+              "¿Cada resultado puede justificarse a partir de la evidencia revisada?",
+              "Resultados trazables por criterio",
+              "Evaluador"
+            ],
+            [
+              "EP.1.5",
+              "¿Se comunicaron resultados y oportunidades a las personas responsables?",
+              "Informe y constancia de devolución",
+              "Gestor"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "29110-3-2",
+      "code": "29110-3-2",
+      "iso": 62732,
+      "title": "Esquema de certificación de conformidad",
+      "edition": "2018 · Amd 1:2025",
+      "kind": "evaluacion",
+      "access": "pago",
+      "purpose": "Comprender cómo preparar una certificación de tercera parte.",
+      "introduction": "Define el esquema en el que un organismo de tercera parte evalúa cómo se aplican los procesos de un perfil. Para una VSE, su lectura permite preparar el alcance, reunir información y entender qué sucede con los hallazgos y el certificado.",
+      "audience": "Organismos de certificación, organismos de acreditación, VSE y clientes.",
+      "profiles": "Perfiles especificados en las partes ISO/IEC 29110-4.",
+      "contents": [
+        "Actores del esquema y alcance de certificación",
+        "Evidencias, evaluación y decisión",
+        "Enmienda acerca de la recertificación"
+      ],
+      "related": [
+        "29110-3-1",
+        "29110-4-1"
+      ],
+      "sections": [
+        [
+          "Preparación de certificación",
+          "CE.1",
+          "Preparar una evaluación externa",
+          [
+            [
+              "CE.1.1",
+              "¿Se identificó el perfil y el alcance que se presentarían para certificación?",
+              "Solicitud de certificación preparada",
+              "Gestor"
+            ],
+            [
+              "CE.1.2",
+              "¿Se verificó la acreditación y el alcance del organismo seleccionado?",
+              "Consulta o registro del organismo",
+              "Gestor"
+            ],
+            [
+              "CE.1.3",
+              "¿Existe un expediente trazable para los criterios incluidos en el alcance?",
+              "Inventario de evidencias de auditoría",
+              "Equipo"
+            ],
+            [
+              "CE.1.4",
+              "¿Se asignaron responsables para responder a hallazgos y demostrar su atención?",
+              "Plan de acciones correctivas",
+              "Líder técnico"
+            ],
+            [
+              "CE.1.5",
+              "¿El equipo revisó las condiciones de seguimiento junto con la enmienda vigente?",
+              "Calendario contrastado con el organismo",
+              "Gestor"
+            ]
+          ]
+        ]
+      ],
+      "extra_url": "https://www.iso.org/standard/91116.html",
+      "extra_label": "Enmienda 1 de 2025"
+    },
+    {
+      "slug": "29110-4-1",
+      "code": "29110-4-1",
+      "iso": 67223,
+      "title": "Especificación del Perfil Básico de software",
+      "edition": "2018",
+      "kind": "perfiles",
+      "access": "pago",
+      "purpose": "Identificar los requisitos del Perfil Básico de ingeniería de software.",
+      "introduction": "La edición de 2018 especifica el Perfil Básico del grupo genérico de software. Permite identificar qué resultados debe alcanzar un equipo en la gestión y la implementación de un proyecto. La guía del Perfil Básico ayuda a convertir esos requisitos en prácticas de trabajo.",
+      "audience": "Responsables de procesos, VSE de software y evaluadores.",
+      "profiles": "Básico del grupo genérico de software.",
+      "contents": [
+        "Requisitos del Perfil Básico para un proyecto",
+        "Resultados de gestión e implementación",
+        "Relación con las guías de aplicación"
+      ],
+      "related": [
+        "29110-2-1",
+        "29110-5-1-2",
+        "29110-3-2"
+      ],
+      "sections": [
+        [
+          "Selección del perfil",
+          "ES.1",
+          "Selección y trazabilidad",
+          [
+            [
+              "ES.1.1",
+              "¿Se documentó por qué el Perfil Básico es adecuado para el proyecto?",
+              "Decisión de alcance",
+              "Gestor"
+            ],
+            [
+              "ES.1.2",
+              "¿Se listaron los procesos y resultados aplicables al perfil?",
+              "Matriz de procesos y resultados",
+              "Analista"
+            ],
+            [
+              "ES.1.3",
+              "¿Se asignó un responsable por cada producto de trabajo esperado?",
+              "Matriz de responsabilidades",
+              "Gestor"
+            ],
+            [
+              "ES.1.4",
+              "¿La evidencia interna se puede rastrear a criterios del perfil?",
+              "Matriz de requisitos y evidencias",
+              "Evaluador"
+            ],
+            [
+              "ES.1.5",
+              "¿Se relacionan los requisitos del Perfil Básico con su guía de aplicación?",
+              "Plan de implantación con fuentes",
+              "Líder técnico"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "29110-5-1-1",
+      "code": "29110-5-1-1",
+      "iso": 85420,
+      "title": "Guía del Perfil de Entrada de software",
+      "edition": "2025",
+      "kind": "guias",
+      "access": "gratuito",
+      "purpose": "Empezar a gestionar e implementar software con prácticas proporcionales al tamaño del proyecto.",
+      "introduction": "Ofrece una ruta de entrada para equipos de software con un trabajo pequeño y acotado. Ordena las actividades de planificación y de producción del software de forma que el vínculo entre lo solicitado, lo construido y lo entregado se pueda revisar.",
+      "audience": "VSE de software que inician la adopción de la serie.",
+      "profiles": "Entrada de software.",
+      "contents": [
+        "Gestión de proyectos pequeños",
+        "Requisitos esenciales e implementación",
+        "Verificación y entrega"
+      ],
+      "related": [
+        "29110-4-1",
+        "29110-5-1-2"
+      ],
+      "sections": [
+        [
+          "Gestión del proyecto",
+          "GE.1",
+          "Acordar y seguir el trabajo",
+          [
+            [
+              "GE.1.1",
+              "¿Se acordaron el alcance, el producto y la forma de aceptación?",
+              "Enunciado del trabajo revisado",
+              "Gestor, Cliente"
+            ],
+            [
+              "GE.1.2",
+              "¿Se mantienen tareas, fechas y responsables en un plan sencillo?",
+              "Plan de trabajo",
+              "Gestor"
+            ],
+            [
+              "GE.1.3",
+              "¿El seguimiento incluye avances, impedimentos y decisiones?",
+              "Registro de seguimiento",
+              "Equipo"
+            ]
+          ]
+        ],
+        [
+          "Implementación de software",
+          "SE.1",
+          "Implementar y entregar",
+          [
+            [
+              "SE.1.1",
+              "¿Se contrastó el software con los requisitos acordados?",
+              "Requisitos y resultados de pruebas",
+              "Líder técnico"
+            ],
+            [
+              "SE.1.2",
+              "¿Se preparó una versión identificada con instrucciones y evidencia de entrega?",
+              "Paquete de liberación y constancia",
+              "Equipo"
+            ]
+          ]
+        ]
+      ],
+      "edition_note": "La guía de la ESPE cita el informe de 2012. ISO lo reemplazó con la edición de 2025.",
+      "extra_url": "https://www.iso.org/standard/60389.html",
+      "extra_label": "Edición histórica de 2012"
+    },
+    {
+      "slug": "29110-5-1-2",
+      "code": "29110-5-1-2",
+      "iso": 82669,
+      "title": "Guía del Perfil Básico de software",
+      "edition": "2025",
+      "kind": "guias",
+      "access": "gratuito",
+      "purpose": "Organizar la gestión y la implementación de un producto de software desarrollado por un equipo.",
+      "introduction": "Esta guía conecta la gestión de un proyecto con las actividades que producen el software. Ayuda a acordar el trabajo, seguir su ejecución y mantener trazabilidad entre requisitos, diseño, pruebas y entrega. Su ámbito es un equipo que desarrolla un producto de software fuera del contexto de software crítico para la seguridad.",
+      "audience": "VSE de software, gestores, analistas, equipos técnicos y clientes.",
+      "profiles": "Básico de software.",
+      "contents": [
+        "Gestión del proyecto desde el plan hasta el cierre",
+        "Implementación de software desde el inicio hasta la entrega",
+        "Roles, productos de trabajo y trazabilidad"
+      ],
+      "related": [
+        "29110-4-1",
+        "29110-5-1-1",
+        "29110-5-1-3",
+        "29110-5-4"
+      ],
+      "sections": "basic",
+      "checklist_basis": "ISO/IEC TR 29110-5-1-2:2011 · Perfil Básico",
+      "edition_note": "ISO sustituyó el informe de 2011 por la edición de 2025. La lista académica conserva la estructura GP e IS que pide la guía de la ESPE y se contrasta con la referencia histórica.",
+      "extra_url": "https://www.iso.org/standard/51153.html",
+      "extra_label": "Edición histórica de 2011"
+    },
+    {
+      "slug": "29110-5-1-3",
+      "code": "29110-5-1-3",
+      "iso": 69603,
+      "title": "Guía del Perfil Intermedio de software",
+      "edition": "2017",
+      "kind": "guias",
+      "access": "pago",
+      "purpose": "Coordinar el trabajo de varios equipos y proyectos concurrentes.",
+      "introduction": "Amplía la aplicación de prácticas de software al contexto de una entidad que lleva más de un proyecto con más de un equipo. La atención se amplía a la coordinación del negocio, la administración de recursos compartidos y las adquisiciones.",
+      "audience": "Dirección de VSE, responsables de varios proyectos y equipos de ingeniería.",
+      "profiles": "Intermedio de software.",
+      "contents": [
+        "Gestión de negocio y de proyectos",
+        "Implementación en equipos concurrentes",
+        "Gestión de adquisiciones"
+      ],
+      "related": [
+        "29110-4-1",
+        "29110-5-1-2",
+        "29110-5-1-4"
+      ],
+      "sections": [
+        [
+          "Gestión del negocio",
+          "GI.1",
+          "Coordinar el portafolio",
+          [
+            [
+              "GI.1.1",
+              "¿Se mantiene una vista de los proyectos y sus prioridades?",
+              "Portafolio priorizado",
+              "Dirección"
+            ],
+            [
+              "GI.1.2",
+              "¿Se revisan recursos compartidos, dependencias y conflictos de calendario?",
+              "Plan de capacidad integrado",
+              "Gestor"
+            ],
+            [
+              "GI.1.3",
+              "¿Las personas responsables revisan los riesgos transversales?",
+              "Registro de riesgos del portafolio",
+              "Gestor"
+            ]
+          ]
+        ],
+        [
+          "Adquisición e implementación",
+          "AI.1",
+          "Asegurar coordinación técnica",
+          [
+            [
+              "AI.1.1",
+              "¿Se definieron criterios de aceptación para componentes o servicios adquiridos?",
+              "Acuerdo y registros de recepción",
+              "Responsable de adquisición"
+            ],
+            [
+              "AI.1.2",
+              "¿Se gestionan interfaces y entregas entre proyectos?",
+              "Registro de interfaces y versiones",
+              "Líder técnico"
+            ]
+          ]
+        ]
+      ],
+      "extra_url": "https://www.iso.org/standard/86298.html",
+      "extra_label": "Revisión en el catálogo ISO"
+    },
+    {
+      "slug": "29110-5-1-4",
+      "code": "29110-5-1-4",
+      "iso": 72898,
+      "title": "Guía del Perfil Avanzado de software",
+      "edition": "2018",
+      "kind": "guias",
+      "access": "pago",
+      "purpose": "Consolidar la gestión y la ingeniería de software cuando la organización amplía su operación.",
+      "introduction": "El perfil avanzado sirve para extender prácticas al nivel de la organización. Su aplicación ayuda a vincular la estrategia, el control de varios proyectos, las adquisiciones y la mejora de los procesos comunes.",
+      "audience": "Dirección, responsables de operación, calidad y equipos de software.",
+      "profiles": "Avanzado de software.",
+      "contents": [
+        "Gestión del negocio y mejora de procesos",
+        "Coordinación de proyectos e implementación",
+        "Adquisición y supervisión de proveedores"
+      ],
+      "related": [
+        "29110-4-1",
+        "29110-5-1-3"
+      ],
+      "sections": [
+        [
+          "Gestión del negocio",
+          "GA.1",
+          "Mejora y control organizacional",
+          [
+            [
+              "GA.1.1",
+              "¿Las metas de negocio se convierten en prioridades de procesos y proyectos?",
+              "Plan estratégico con objetivos medibles",
+              "Dirección"
+            ],
+            [
+              "GA.1.2",
+              "¿Se revisa el desempeño de los proyectos con indicadores comparables?",
+              "Tablero de portafolio",
+              "Gestor"
+            ],
+            [
+              "GA.1.3",
+              "¿Se mide el efecto de los cambios en procesos comunes?",
+              "Registro de mejora con comparación",
+              "Calidad"
+            ]
+          ]
+        ],
+        [
+          "Ingeniería y adquisición",
+          "IA.1",
+          "Coordinación técnica",
+          [
+            [
+              "IA.1.1",
+              "¿Existe un mecanismo común para controlar configuraciones y liberaciones de múltiples equipos?",
+              "Procedimiento de configuración y registros",
+              "Líder técnico"
+            ],
+            [
+              "IA.1.2",
+              "¿Se revisa el desempeño de proveedores frente a compromisos acordados?",
+              "Evaluación documentada de proveedores",
+              "Adquisiciones"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "29110-5-3",
+      "code": "29110-5-3",
+      "iso": 69049,
+      "title": "Guía de prestación de servicios",
+      "edition": "2018",
+      "kind": "guias",
+      "access": "pago",
+      "purpose": "Organizar servicios de TI prestados a clientes internos o externos.",
+      "introduction": "La guía reúne prácticas que permiten definir y controlar servicios. Trata el gobierno de su prestación, los acuerdos y relaciones con las personas usuarias y el manejo de incidentes que afectan la operación.",
+      "audience": "VSE proveedoras de servicios, responsables de operación y clientes.",
+      "profiles": "Prestación de servicios, con posible aplicación junto con perfiles de ingeniería.",
+      "contents": [
+        "Gobierno y control de servicios",
+        "Relación con clientes y acuerdos de servicio",
+        "Gestión de incidentes"
+      ],
+      "related": [
+        "29110-1-1",
+        "29110-5-1-2"
+      ],
+      "sections": [
+        [
+          "Gobierno y relación del servicio",
+          "GS.1",
+          "Definir y acordar servicios",
+          [
+            [
+              "GS.1.1",
+              "¿El catálogo indica qué servicios están disponibles y quién responde por ellos?",
+              "Catálogo de servicios",
+              "Responsable de servicios"
+            ],
+            [
+              "GS.1.2",
+              "¿Se acordaron niveles de servicio y mecanismos de revisión con el cliente?",
+              "Acuerdo de servicio",
+              "Responsable de relación"
+            ],
+            [
+              "GS.1.3",
+              "¿Se supervisa el cumplimiento de los niveles acordados?",
+              "Informe con indicadores de servicio",
+              "Operaciones"
+            ]
+          ]
+        ],
+        [
+          "Control e incidentes",
+          "CI.1",
+          "Operar y responder",
+          [
+            [
+              "CI.1.1",
+              "¿Se registran, priorizan y escalan los incidentes?",
+              "Bitácora de incidentes",
+              "Mesa de servicio"
+            ],
+            [
+              "CI.1.2",
+              "¿Se revisan los incidentes recurrentes y se acuerdan mejoras?",
+              "Acta de revisión y plan de mejora",
+              "Responsable de servicios"
+            ]
+          ]
+        ]
+      ],
+      "extra_url": "https://www.iso.org/standard/86302.html",
+      "extra_label": "Revisión en el catálogo ISO"
+    },
+    {
+      "slug": "29110-5-4",
+      "code": "29110-5-4",
+      "iso": 82668,
+      "title": "Guía de desarrollo ágil de software",
+      "edition": "2025",
+      "kind": "guias",
+      "access": "gratuito",
+      "purpose": "Relacionar prácticas y eventos ágiles con los resultados del Perfil Básico.",
+      "introduction": "Esta guía ayuda a usar un enfoque ágil y demostrar cómo sus eventos y artefactos cubren resultados de gestión e implementación del Perfil Básico. Un equipo puede ubicar dentro de su flujo de trabajo la evidencia sobre planificación, decisiones, pruebas y entrega.",
+      "audience": "VSE de software, responsables de producto, equipos ágiles y evaluadores.",
+      "profiles": "Básico de software aplicado con un enfoque ágil.",
+      "contents": [
+        "Relación entre gestión, implementación y eventos ágiles",
+        "Planificación y seguimiento de iteraciones",
+        "Revisión de incrementos y mejora continua"
+      ],
+      "related": [
+        "29110-4-1",
+        "29110-5-1-2"
+      ],
+      "sections": [
+        [
+          "Gestión del proyecto",
+          "AG.1",
+          "Alinear eventos y objetivos",
+          [
+            [
+              "AG.1.1",
+              "¿Los objetivos del producto se trazan a elementos priorizados del backlog?",
+              "Backlog con relación a objetivos",
+              "Responsable de producto"
+            ],
+            [
+              "AG.1.2",
+              "¿Cada iteración tiene un objetivo, un compromiso y un registro de avances?",
+              "Plan y seguimiento de iteración",
+              "Equipo"
+            ],
+            [
+              "AG.1.3",
+              "¿Las retrospectivas producen acciones con responsables y seguimiento?",
+              "Registro de retrospectiva",
+              "Equipo"
+            ]
+          ]
+        ],
+        [
+          "Implementación de software",
+          "AG.2",
+          "Trazar y revisar incrementos",
+          [
+            [
+              "AG.2.1",
+              "¿Los criterios de aceptación del backlog se pueden rastrear a pruebas?",
+              "Casos de prueba vinculados",
+              "Líder técnico"
+            ],
+            [
+              "AG.2.2",
+              "¿El equipo demuestra el incremento a las partes interesadas y registra su retroalimentación?",
+              "Acta de revisión del incremento",
+              "Responsable de producto"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "29110-5-6-1",
+      "code": "29110-5-6-1",
+      "iso": 66342,
+      "title": "Guía del Perfil de Entrada de sistemas",
+      "edition": "2015",
+      "kind": "guias",
+      "access": "gratuito",
+      "purpose": "Aplicar prácticas de gestión y definición a un proyecto pequeño de ingeniería de sistemas.",
+      "introduction": "La guía de entrada de sistemas orienta a equipos que deben entregar una solución que puede reunir hardware, software y otros elementos. Enfatiza acordar lo que el sistema debe lograr, identificar interfaces y demostrar la integración de la solución.",
+      "audience": "VSE de ingeniería de sistemas, integradores y clientes.",
+      "profiles": "Entrada de sistemas.",
+      "contents": [
+        "Planificación y control a escala del proyecto",
+        "Definición de necesidades e interfaces",
+        "Realización y verificación de la entrega"
+      ],
+      "related": [
+        "29110-1-1",
+        "29110-5-6-2"
+      ],
+      "sections": [
+        [
+          "Gestión del proyecto",
+          "GS.1",
+          "Planificar el proyecto de sistemas",
+          [
+            [
+              "GS.1.1",
+              "¿Se acordaron alcance, entregables y condiciones de aceptación del sistema?",
+              "Enunciado del trabajo",
+              "Gestor"
+            ],
+            [
+              "GS.1.2",
+              "¿El plan identifica dependencias de integración y responsables?",
+              "Plan de proyecto",
+              "Líder de sistemas"
+            ]
+          ]
+        ],
+        [
+          "Definición y realización del sistema",
+          "DS.1",
+          "Definir y demostrar el sistema",
+          [
+            [
+              "DS.1.1",
+              "¿Se registraron necesidades y restricciones operativas del usuario?",
+              "Lista de necesidades y restricciones",
+              "Analista"
+            ],
+            [
+              "DS.1.2",
+              "¿Se identificaron los elementos que componen el sistema y sus interfaces?",
+              "Esquema de elementos e interfaces",
+              "Ingeniero de sistemas"
+            ],
+            [
+              "DS.1.3",
+              "¿Se comprobó que la solución integrada cubre lo acordado?",
+              "Pruebas y registro de aceptación",
+              "Equipo"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "29110-5-6-2",
+      "code": "29110-5-6-2",
+      "iso": 63371,
+      "title": "Guía del Perfil Básico de sistemas",
+      "edition": "2014",
+      "kind": "guias",
+      "access": "gratuito",
+      "purpose": "Gestionar y realizar un sistema cuyo desarrollo involucra varios elementos e interfaces.",
+      "introduction": "El perfil básico de sistemas relaciona la gestión del proyecto con la definición y la realización de la solución. Da un marco para asignar requisitos a elementos del sistema, coordinar su integración y conservar evidencia de verificación y validación.",
+      "audience": "Responsables técnicos, integradores y VSE de sistemas.",
+      "profiles": "Básico de sistemas.",
+      "contents": [
+        "Gestión de proyectos de ingeniería de sistemas",
+        "Arquitectura y asignación de requisitos",
+        "Integración, verificación y validación"
+      ],
+      "related": [
+        "29110-5-6-1",
+        "29110-5-1-2"
+      ],
+      "sections": [
+        [
+          "Gestión del proyecto",
+          "GB.1",
+          "Planificar y controlar la realización",
+          [
+            [
+              "GB.1.1",
+              "¿Se acordaron hitos, riesgos y criterios de entrega del sistema?",
+              "Plan de proyecto revisado",
+              "Gestor"
+            ],
+            [
+              "GB.1.2",
+              "¿Las modificaciones en componentes e interfaces quedan bajo control?",
+              "Registro de cambios y configuraciones",
+              "Líder de sistemas"
+            ]
+          ]
+        ],
+        [
+          "Definición y realización del sistema",
+          "DB.1",
+          "Diseñar, integrar y validar",
+          [
+            [
+              "DB.1.1",
+              "¿Los requisitos del sistema están asignados a elementos identificados?",
+              "Matriz de requisitos y elementos",
+              "Ingeniero de sistemas"
+            ],
+            [
+              "DB.1.2",
+              "¿Existe una secuencia de integración con criterios de verificación?",
+              "Plan de integración y verificación",
+              "Líder técnico"
+            ],
+            [
+              "DB.1.3",
+              "¿La validación comprueba el funcionamiento de la solución en su contexto previsto?",
+              "Resultados de validación y aceptación",
+              "Equipo, Cliente"
+            ]
+          ]
+        ]
+      ],
+      "extra_url": "https://www.iso.org/standard/86342.html",
+      "extra_label": "Revisión en el catálogo ISO"
+    }
+  ]
+}

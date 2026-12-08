@@ -1,0 +1,47 @@
+{% extends 'guide/base.html' %}
+{% block title %}{{ standard.code }} | ISO-Guía 29110{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'library' %}?familia={{ standard.family_id }}">Biblioteca</a>
+<header class="page-heading">
+  <div class="overline"><span class="code">{{ standard.code }}</span><span>{{ standard.get_kind_display }}</span><span>{{ standard.edition }}</span></div>
+  <h1>{{ standard.title }}</h1><p>{{ standard.purpose }}</p>
+</header>
+<div class="detail-layout">
+  <div class="stack">
+    <section class="panel prose"><h2>Sobre esta parte</h2>{{ standard.introduction|linebreaks }}
+      <dl class="definition"><dt>Audiencia</dt><dd>{{ standard.audience }}</dd><dt>Perfiles relacionados</dt><dd>{{ standard.profiles }}</dd></dl>
+      {% if standard.edition_note %}<p class="notice">{{ standard.edition_note }}</p>{% endif %}
+      <h3>Contenido principal</h3><ul>{% for line in contents %}<li>{{ line }}</li>{% endfor %}</ul>
+    </section>
+    {% if related %}<section class="panel"><h2>Normas vinculadas</h2><ul class="linked-list">{% for item in related %}<li><a href="{% url 'standard' item.slug %}"><span class="code">{{ item.code }}</span> {{ item.title }}</a></li>{% endfor %}</ul></section>{% endif %}
+    {% if organization %}<section class="panel" id="historial"><h2>Historial · {{ organization.name }}</h2>{% include 'guide/history.html' %}</section>{% endif %}
+  </div>
+  <aside class="stack">
+    <section class="panel side-box"><h2>Documento oficial</h2><p><span class="badge">{{ standard.get_access_display }}</span></p>
+      <a class="button button-primary" href="{{ standard.official_url }}" target="_blank" rel="noopener noreferrer">Descargar o consultar norma<span class="sr-only"> (nueva pestaña)</span></a>
+      <p class="muted">Fuente oficial del contenido de esta ficha.</p>
+      {% if standard.extra_url %}<a href="{{ standard.extra_url }}" target="_blank" rel="noopener noreferrer">{{ standard.extra_label|default:'Fuente adicional' }}<span class="sr-only"> (nueva pestaña)</span></a>{% endif %}
+    </section>
+    <section class="panel side-box"><h2>Lista de verificación</h2>
+      {% if user.is_authenticated %}
+        {% if organization %}
+          {% if perms.guide.change_evaluation %}
+            <form action="{% url 'evaluation_start' standard.slug %}" method="post" class="stack compact">{% csrf_token %}
+              <label for="organization-start">Organización o proyecto</label>
+              <select name="organization" id="organization-start">{% for org in organizations %}<option value="{{ org.pk }}" {% if org == organization %}selected{% endif %}>{{ org.name }}</option>{% endfor %}</select>
+              <button class="button button-primary" type="submit">Abrir lista de verificación</button>
+            </form>
+          {% endif %}
+          {% if organizations|length > 1 %}<form method="get" class="stack compact org-history">
+            <label for="organization-history">Historial de la organización</label>
+            <select name="organizacion" id="organization-history">{% for org in organizations %}<option value="{{ org.pk }}" {% if org == organization %}selected{% endif %}>{{ org.name }}</option>{% endfor %}</select>
+            <button class="button button-minor" type="submit">Ver historial</button>
+          </form>{% endif %}
+          {% if not perms.guide.change_evaluation %}<p>Abre una evaluación desde el historial para consultar sus respuestas.</p>{% endif %}
+        {% elif perms.guide.change_evaluation %}<a class="button button-primary" href="{% url 'organization_create' %}">Registrar organización</a>
+        {% else %}<p>Todavía no hay organizaciones registradas.</p>{% endif %}
+      {% else %}<a class="button button-primary" href="{% url 'login' %}?next={{ request.path|urlencode }}">Iniciar sesión para evaluar</a>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

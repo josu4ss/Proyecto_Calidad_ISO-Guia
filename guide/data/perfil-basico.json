@@ -1,0 +1,474 @@
+[
+  [
+    "Gestión del proyecto (GP)",
+    "GP.1",
+    "Planificación",
+    [
+      [
+        "GP.1.1",
+        "¿Qué correcciones acordaron el equipo y el cliente al revisar el enunciado del trabajo?",
+        "Enunciado revisado y acuerdos",
+        "GP, LT, CL"
+      ],
+      [
+        "GP.1.2",
+        "¿Cómo comprobará el cliente que cada entregable llegó en las condiciones acordadas?",
+        "Instrucciones de entrega por producto",
+        "GP, CL"
+      ],
+      [
+        "GP.1.3",
+        "¿El desglose convierte cada entregable en trabajo concreto e incluye revisión, validación y entrega?",
+        "Desglose de tareas por entregable",
+        "GP, LT"
+      ],
+      [
+        "GP.1.4",
+        "¿Se estimó cuánto durará cada tarea antes de fijar sus fechas?",
+        "Estimaciones por tarea",
+        "GP, LT"
+      ],
+      [
+        "GP.1.5",
+        "¿Los recursos, las herramientas y la capacitación estarán disponibles cuando se necesiten?",
+        "Análisis de recursos y capacitación",
+        "GP, LT"
+      ],
+      [
+        "GP.1.6",
+        "¿Los roles del equipo tienen titulares y responsabilidades claras?",
+        "Matriz de roles y responsabilidades",
+        "GP, LT"
+      ],
+      [
+        "GP.1.7",
+        "¿El calendario usa las dependencias y la disponibilidad del equipo para fijar fechas?",
+        "Calendario con dependencias",
+        "GP, LT"
+      ],
+      [
+        "GP.1.8",
+        "¿Es posible reconstruir el esfuerzo y costo estimados a partir de las tareas?",
+        "Estimación de esfuerzo y costos",
+        "GP"
+      ],
+      [
+        "GP.1.9",
+        "¿El plan identifica riesgos específicos del proyecto y explica su posible impacto?",
+        "Registro inicial de riesgos",
+        "GP, LT"
+      ],
+      [
+        "GP.1.10",
+        "¿El equipo acordó cómo versionará productos de trabajo, cambios y respaldos?",
+        "Estrategia de control de versiones",
+        "GP, LT"
+      ],
+      [
+        "GP.1.11",
+        "¿Hay un plan que reúna el calendario, los recursos, el esfuerzo, los riesgos y el control de versiones?",
+        "Plan integral del proyecto",
+        "GP"
+      ],
+      [
+        "GP.1.12",
+        "¿El plan explica qué producto se hará, para qué y hasta dónde llega?",
+        "Descripción, objetivos y alcance en el plan",
+        "GP, LT"
+      ],
+      [
+        "GP.1.13",
+        "¿Un responsable revisó la coherencia del plan y confirmó las correcciones?",
+        "Resultados de revisión del plan",
+        "GP, LT"
+      ],
+      [
+        "GP.1.14",
+        "¿El cliente confirmó el plan y quedaron registradas las decisiones de esa revisión?",
+        "Plan aceptado o acta con el cliente",
+        "GP, CL"
+      ],
+      [
+        "GP.1.15",
+        "¿El repositorio está disponible y su estructura refleja la estrategia acordada?",
+        "Repositorio inicial y estructura",
+        "GP, LT"
+      ]
+    ]
+  ],
+  [
+    "Gestión del proyecto (GP)",
+    "GP.2",
+    "Ejecución",
+    [
+      [
+        "GP.2.1",
+        "¿Es posible conocer el avance real de las tareas consultando el registro de seguimiento?",
+        "Reporte de avance con datos reales",
+        "GP, ET"
+      ],
+      [
+        "GP.2.2",
+        "¿Se determinó el impacto técnico, en costo y en calendario de cada cambio relevante?",
+        "Solicitud con análisis y decisión",
+        "GP, LT"
+      ],
+      [
+        "GP.2.3",
+        "¿Las revisiones internas dejaron acuerdos y responsables para los bloqueos o riesgos?",
+        "Actas internas y seguimiento",
+        "GP, ET"
+      ],
+      [
+        "GP.2.4",
+        "¿Las revisiones con el cliente registran compromisos y el cierre de cada acuerdo?",
+        "Actas con el cliente",
+        "GP, CL"
+      ],
+      [
+        "GP.2.5",
+        "¿Hay una copia reciente del repositorio que pueda usarse si se pierde la original?",
+        "Registro de respaldo del repositorio",
+        "GP, LT"
+      ],
+      [
+        "GP.2.6",
+        "Si fue necesario recuperar datos, ¿qué versión se recuperó y cómo se comprobó su integridad?",
+        "Registro de recuperación o justificación de No aplica",
+        "GP, LT"
+      ]
+    ]
+  ],
+  [
+    "Gestión del proyecto (GP)",
+    "GP.3",
+    "Evaluación y control",
+    [
+      [
+        "GP.3.1",
+        "¿Se comparan fechas, esfuerzo y resultados reales con lo previsto antes de actualizar el plan?",
+        "Comparación plan-real en el reporte de avance",
+        "GP, ET"
+      ],
+      [
+        "GP.3.2",
+        "¿Cada desviación relevante tiene una acción, un responsable y evidencia de cierre cuando corresponde?",
+        "Registro de acciones correctivas",
+        "GP, ET"
+      ],
+      [
+        "GP.3.3",
+        "¿Las desviaciones que requieren modificar requisitos o plan quedaron como solicitudes y se rastrearon hasta su decisión?",
+        "Solicitud de cambio con estado y seguimiento",
+        "GP, CL"
+      ]
+    ]
+  ],
+  [
+    "Gestión del proyecto (GP)",
+    "GP.4",
+    "Cierre",
+    [
+      [
+        "GP.4.1",
+        "¿El cliente verificó la entrega en las condiciones acordadas y formalizó su aceptación?",
+        "Acta de aceptación firmada",
+        "GP, CL"
+      ],
+      [
+        "GP.4.2",
+        "¿La versión entregada y sus productos finales quedaron localizables en el repositorio?",
+        "Etiqueta de versión y registro de cierre",
+        "GP, LT"
+      ]
+    ]
+  ],
+  [
+    "Implementación de software (IS)",
+    "IS.1",
+    "Inicio",
+    [
+      [
+        "IS.1.1",
+        "¿El equipo revisó el plan al arrancar y confirmó sus responsabilidades y compromisos?",
+        "Minuta de inicio de implementación",
+        "LT, ET"
+      ],
+      [
+        "IS.1.2",
+        "¿El entorno de implementación está preparado con las herramientas y configuraciones acordadas?",
+        "Registro de preparación del entorno",
+        "LT, ET"
+      ]
+    ]
+  ],
+  [
+    "Implementación de software (IS)",
+    "IS.2",
+    "Análisis de requisitos",
+    [
+      [
+        "IS.2.1",
+        "¿El trabajo de requisitos tiene responsables según los roles del equipo?",
+        "Asignaciones de análisis",
+        "LT, ET"
+      ],
+      [
+        "IS.2.2",
+        "¿La especificación recoge necesidades, restricciones e interfaces que acordó el cliente?",
+        "Especificación de requisitos",
+        "AN, CL"
+      ],
+      [
+        "IS.2.3",
+        "¿Las personas que revisaron requisitos registraron ambigüedades, inconsistencias y sus correcciones?",
+        "Resultados de verificación",
+        "LT, AN"
+      ],
+      [
+        "IS.2.4",
+        "¿El cliente confirmó que los requisitos responden a su necesidad y dejó constancia?",
+        "Validación de requisitos",
+        "AN, CL"
+      ],
+      [
+        "IS.2.5",
+        "Si se elaboró un borrador de manual en esta etapa, ¿recoge los flujos del usuario?",
+        "Borrador de manual o justificación de No aplica",
+        "AN, ET"
+      ],
+      [
+        "IS.2.6",
+        "Cuando hubo manual preliminar, ¿se revisó contra los requisitos y se atendieron las correcciones?",
+        "Revisión del manual o justificación de No aplica",
+        "AN, LT"
+      ],
+      [
+        "IS.2.7",
+        "¿Existe una versión identificada de los requisitos aprobados y del manual cuando corresponde?",
+        "Línea base de requisitos y manual cuando aplica",
+        "LT, AN"
+      ]
+    ]
+  ],
+  [
+    "Implementación de software (IS)",
+    "IS.3",
+    "Arquitectura y diseño detallado",
+    [
+      [
+        "IS.3.1",
+        "¿El diseño y la preparación de pruebas tienen responsables definidos?",
+        "Asignaciones de diseño",
+        "LT, ET"
+      ],
+      [
+        "IS.3.2",
+        "¿Los requisitos que afectan al diseño se revisaron antes de decidir componentes e interfaces?",
+        "Registro de revisión de requisitos",
+        "DIS, AN"
+      ],
+      [
+        "IS.3.3",
+        "¿El diseño muestra los componentes, sus interfaces y los requisitos que resuelven?",
+        "Diseño de software y matriz de trazabilidad",
+        "DIS, LT"
+      ],
+      [
+        "IS.3.4",
+        "¿Quedó un registro de los hallazgos de la revisión del diseño y su aprobación?",
+        "Resultados de verificación del diseño",
+        "DIS, LT"
+      ],
+      [
+        "IS.3.5",
+        "¿Las pruebas de integración se diseñaron a partir de requisitos y decisiones de diseño?",
+        "Casos, datos y procedimientos de integración",
+        "DIS, ET"
+      ],
+      [
+        "IS.3.6",
+        "¿Se revisaron los casos de prueba contra el diseño y los requisitos antes de usarlos?",
+        "Resultados de revisión de pruebas",
+        "LT, ET"
+      ],
+      [
+        "IS.3.7",
+        "¿La matriz permite rastrear los requisitos hasta los casos y procedimientos que los comprueban?",
+        "Matriz de trazabilidad actualizada",
+        "DIS, ET"
+      ],
+      [
+        "IS.3.8",
+        "¿Se guardaron versiones aprobadas del diseño y la matriz en la configuración del software?",
+        "Línea base de diseño y trazabilidad",
+        "LT, DIS"
+      ]
+    ]
+  ],
+  [
+    "Implementación de software (IS)",
+    "IS.4",
+    "Construcción",
+    [
+      [
+        "IS.4.1",
+        "¿Se sabe quién implementa y prueba cada componente?",
+        "Asignaciones de construcción",
+        "LT, PR"
+      ],
+      [
+        "IS.4.2",
+        "¿El equipo revisó el diseño aplicable antes de construir o modificar componentes?",
+        "Registro de revisión técnica",
+        "PR"
+      ],
+      [
+        "IS.4.3",
+        "¿Los componentes implementados se corresponden con el diseño acordado?",
+        "Componentes versionados y revisiones de código",
+        "PR"
+      ],
+      [
+        "IS.4.4",
+        "¿Las pruebas unitarias cubren el comportamiento esperado de los componentes construidos?",
+        "Casos y resultados de pruebas unitarias",
+        "PR"
+      ],
+      [
+        "IS.4.5",
+        "¿Se volvieron a ejecutar las pruebas después de corregir los defectos?",
+        "Registro de defectos y repetición de pruebas",
+        "PR"
+      ],
+      [
+        "IS.4.6",
+        "¿La matriz de trazabilidad identifica qué componente implementa o satisface cada requisito?",
+        "Matriz con referencias a componentes",
+        "PR, DIS"
+      ],
+      [
+        "IS.4.7",
+        "¿La configuración del software identifica los componentes verificados y su trazabilidad?",
+        "Línea base de componentes y matriz",
+        "LT, PR"
+      ]
+    ]
+  ],
+  [
+    "Implementación de software (IS)",
+    "IS.5",
+    "Integración y pruebas",
+    [
+      [
+        "IS.5.1",
+        "¿Se asignaron responsables para integrar componentes y ejecutar las pruebas?",
+        "Asignaciones de integración y pruebas",
+        "LT, ET"
+      ],
+      [
+        "IS.5.2",
+        "¿Las personas que prueban cuentan con los casos, datos y procedimientos revisados?",
+        "Registro de preparación de pruebas",
+        "PR, ET"
+      ],
+      [
+        "IS.5.3",
+        "¿Se integraron las versiones previstas y se documentó cómo se obtuvo el software ejecutable?",
+        "Configuración del software integrado",
+        "PR"
+      ],
+      [
+        "IS.5.4",
+        "¿Se ejecutaron las pruebas planeadas y se registraron resultados y defectos?",
+        "Informe de pruebas de integración",
+        "PR, ET"
+      ],
+      [
+        "IS.5.5",
+        "¿Las correcciones se verificaron con pruebas de regresión y los criterios de salida acordados?",
+        "Resultados de regresión y defectos cerrados",
+        "PR, ET"
+      ],
+      [
+        "IS.5.6",
+        "¿La trazabilidad se actualizó para reflejar el software integrado y corregido?",
+        "Matriz de trazabilidad vigente",
+        "PR, ET"
+      ],
+      [
+        "IS.5.7",
+        "Si el producto requiere operación, ¿hay una guía coherente con la versión a entregar?",
+        "Guía de operación o justificación de No aplica",
+        "ET, LT"
+      ],
+      [
+        "IS.5.8",
+        "Cuando existe guía de operación, ¿se comprobó que sus pasos se pueden ejecutar?",
+        "Verificación o aprobación de la guía de operación",
+        "LT, ET"
+      ],
+      [
+        "IS.5.9",
+        "¿La documentación de usuario explica las tareas que permite realizar la versión integrada?",
+        "Manual de usuario actualizado",
+        "AN, ET"
+      ],
+      [
+        "IS.5.10",
+        "¿Se revisó la documentación de usuario con la versión que efectivamente se entregará?",
+        "Resultados y aprobación del manual",
+        "AN, CL"
+      ],
+      [
+        "IS.5.11",
+        "¿Se identificó una versión del software integrado con las pruebas, trazabilidad y guías aplicables?",
+        "Línea base de integración",
+        "LT, ET"
+      ]
+    ]
+  ],
+  [
+    "Implementación de software (IS)",
+    "IS.6",
+    "Entrega del producto",
+    [
+      [
+        "IS.6.1",
+        "¿El equipo sabe quién prepara, verifica y ejecuta la entrega?",
+        "Asignaciones de entrega",
+        "LT, ET"
+      ],
+      [
+        "IS.6.2",
+        "¿Se revisó qué versiones integran la configuración que se va a entregar?",
+        "Inventario de versiones y productos",
+        "LT, ET"
+      ],
+      [
+        "IS.6.3",
+        "¿Se preparó documentación para mantener los componentes y su configuración?",
+        "Guía de mantenimiento",
+        "LT, ET"
+      ],
+      [
+        "IS.6.4",
+        "¿Se validó que otra persona puede seguir la documentación de mantenimiento?",
+        "Resultados de revisión de mantenimiento",
+        "LT, ET"
+      ],
+      [
+        "IS.6.5",
+        "¿El paquete identificado incluye la documentación de mantenimiento aprobada?",
+        "Línea base de entrega",
+        "LT, ET"
+      ],
+      [
+        "IS.6.6",
+        "¿Se entregó el paquete con los productos y las instrucciones acordadas?",
+        "Registro de entrega y versión entregada",
+        "LT, GP"
+      ]
+    ]
+  ]
+]

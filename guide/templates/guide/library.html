@@ -1,0 +1,51 @@
+{% extends 'guide/base.html' %}
+{% block title %}Biblioteca | ISO-Guía 29110{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Biblioteca de normas</p>
+    <h1>{{ family.name|default:'Catálogo de normas' }}</h1>
+    <p>{{ family.description|default:'Consulta el índice y las fichas disponibles.' }}</p>
+    <a class="button button-hero" href="{% url 'family_map' %}{% if family %}?familia={{ family.pk }}{% endif %}">Explorar mapa de la familia</a>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="book book-shadow"></div><div class="book book-mid"></div><div class="book book-front"><i></i><i></i><i></i><i></i><i></i></div></div>
+</section>
+<div class="library-layout">
+  <aside class="chapter-list" aria-labelledby="index-title">
+    <h2 id="index-title">Índice por capítulo</h2>
+    <nav aria-label="Capítulos">
+      {% for key, group in groups.items %}{% if group.standards %}
+        <a href="#{{ key }}"><span>{{ group.label }}</span><span class="chapter-count">{{ group.standards|length }}</span></a>
+      {% endif %}{% endfor %}
+    </nav>
+  </aside>
+  <div>
+    <div class="catalog-heading"><h2>Índice de documentos</h2><span class="muted">{% if query %}{{ found }} de {% endif %}{{ total }} partes</span></div>
+    <form method="get" action="{% url 'library' %}" class="toolbar search-toolbar" role="search">
+      {% if families|length > 1 %}
+        <label class="sr-only" for="family">Familia</label>
+        <select id="family" name="familia">{% for candidate in families %}<option value="{{ candidate.pk }}" {% if candidate == family %}selected{% endif %}>{{ candidate.name }}</option>{% endfor %}</select>
+      {% elif family %}<input type="hidden" name="familia" value="{{ family.pk }}">{% endif %}
+      <label class="sr-only" for="q">Buscar por palabra o código</label>
+      <input type="search" id="q" name="q" value="{{ query }}" maxlength="120" placeholder="Buscar por palabra o código…">
+      <button class="button button-primary" type="submit">Buscar</button>
+      {% if query %}<a href="{% url 'library' %}{% if family %}?familia={{ family.pk }}{% endif %}" class="button button-minor">Limpiar</a>{% endif %}
+    </form>
+    {% for key, group in groups.items %}{% if group.standards %}
+      <section class="catalog-group" id="{{ key }}" aria-label="{{ group.label }}">
+        <h3>{{ group.label }}</h3>
+        <div class="cards">
+          {% for standard in group.standards %}
+            <article class="standard-card">
+              <div class="overline"><span class="code">{{ standard.code }}</span><span>{{ standard.edition }}</span></div>
+              <h4><a href="{% url 'standard' standard.slug %}">{{ standard.title }}</a></h4>
+              <p>{{ standard.purpose }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}{% endfor %}
+    {% if not found %}<p class="empty">{% if query %}No hay fichas que coincidan con «{{ query }}».{% else %}Esta familia todavía no tiene fichas publicadas.{% endif %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}
