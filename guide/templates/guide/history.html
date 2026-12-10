@@ -1,0 +1,9 @@
+{% if history %}
+  <div class="table-wrap"><table><caption class="sr-only">Historial de evaluaciones</caption><thead><tr><th scope="col">Fecha</th><th scope="col">Evaluación</th><th scope="col">Cumplimiento</th><th scope="col">Estado</th></tr></thead><tbody>
+  {% for row in history %}<tr>
+    <td>{% if row.evaluation.closed_at %}{{ row.evaluation.closed_at|date:'d/m/Y H:i' }}{% else %}{{ row.evaluation.started_at|date:'d/m/Y H:i' }}{% endif %}</td>
+    <td><a href="{% url 'evaluation' row.evaluation.pk %}">{{ row.evaluation.standard_code }}{% if not row.evaluation.closed_at %} · Borrador{% endif %}</a></td>
+    <td>{{ row.score.display }}</td><td>{{ row.score.state }}</td>
+  </tr>{% endfor %}
+  </tbody></table></div>
+{% else %}<p class="muted">Todavía no hay evaluaciones en el historial.</p>{% endif %}

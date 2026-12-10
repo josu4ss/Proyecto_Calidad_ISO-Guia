@@ -1,0 +1,43 @@
+{% extends 'guide/base.html' %}
+{% block title %}Tablero | ISO-Guía 29110{% endblock %}
+{% block content %}
+<header class="page-heading heading-row"><div><h1>Tablero de aplicación</h1><p>Consulta el cumplimiento, las brechas y la evolución de cada organización.</p></div>
+  {% if perms.guide.change_evaluation %}<a class="button button-minor" href="{% url 'organization_create' %}">Registrar organización</a>{% endif %}
+</header>
+{% if organization %}
+  <form method="get" class="toolbar org-toolbar"><label for="organization">Organización o proyecto</label><select id="organization" name="organizacion">{% for org in organizations %}<option value="{{ org.pk }}" {% if org == organization %}selected{% endif %}>{{ org.name }}</option>{% endfor %}</select><button class="button button-primary" type="submit">Ver resultados</button></form>
+  <section class="stack" aria-labelledby="org-name">
+    <div class="catalog-heading"><h2 id="org-name">{{ organization.name }}</h2><span class="muted">{{ organization.team_size }} personas · Perfil {{ organization.profile }}</span></div>
+    <div class="stats">
+      <div class="stat stat-emphasis"><span>Cumplimiento ponderado</span><strong>{{ score.display }}</strong><small>{{ score.state }}</small></div>
+      <div class="stat"><span>Normas con evaluación</span><strong>{{ rows|length }}</strong><small>{{ catalog_count }} partes en el catálogo</small></div>
+      <div class="stat"><span>Ítems evaluados</span><strong>{{ score.evaluated }}</strong><small>{{ score.total }} en las evaluaciones vigentes</small></div>
+      <div class="stat"><span>Brechas registradas</span><strong>{{ score.gaps }}</strong><small>No cumple o cumple parcialmente</small></div>
+    </div>
+  </section>
+  <div class="dashboard-grid">
+    <section class="panel"><h2>Cumplimiento por norma</h2><p class="muted">Última evaluación por norma, incluidos los borradores.</p>
+      {% for row in rows %}<div class="chart-row">
+        <div><a href="{% url 'evaluation' row.evaluation.pk %}">{{ row.evaluation.standard_title }}</a><span>{{ row.score.display }}</span></div>
+        <meter min="0" max="100" value="{{ row.score.bar_value }}" aria-label="Cumplimiento de {{ row.evaluation.standard_title }}">{{ row.score.display }}</meter>
+        <small>{{ row.evaluation.standard_code }} · {{ row.score.state }}{% if not row.evaluation.closed_at %} · Borrador{% endif %}</small>
+      </div>{% empty %}<p class="empty">Inicia una evaluación desde una ficha de la biblioteca.</p>{% endfor %}
+      {% if unevaluated %}<details class="spaced"><summary>Normas sin iniciar ({{ unevaluated|length }})</summary><ul class="linked-list">
+        {% for norm in unevaluated %}<li><a href="{% url 'standard' norm.slug %}?organizacion={{ organization.pk }}"><span class="code">{{ norm.code }}</span> {{ norm.title }}</a></li>{% endfor %}
+      </ul></details>{% endif %}
+    </section>
+    <section class="panel"><h2>Cumplimiento por proceso</h2>
+      {% for process in processes %}<div class="chart-row"><div><strong>{{ process.name }}</strong><span>{{ process.score.display }}</span></div>
+      <meter min="0" max="100" value="{{ process.score.bar_value }}" aria-label="Cumplimiento de {{ process.name }}">{{ process.score.display }}</meter><small>{{ process.score.state }}</small></div>
+      {% empty %}<p class="muted">Todavía no hay procesos evaluados.</p>{% endfor %}
+    </section>
+  </div>
+  <section class="panel spaced"><h2>Brechas y acciones de mejora</h2>
+    {% if gaps %}<div class="table-wrap"><table><thead><tr><th scope="col">Ítem</th><th scope="col">Resultado</th><th scope="col">Responsable</th><th scope="col">Acción de mejora</th></tr></thead><tbody>
+    {% for answer in gaps %}<tr><td><a href="{% url 'evaluation' answer.evaluation_id %}#item-{{ answer.pk }}">{{ answer.evaluation.standard_code }} · {{ answer.code }}</a><br><small>{{ answer.statement }}</small></td><td>{{ answer.get_value_display }}</td><td>{{ answer.responsible|default:'Por asignar' }}</td><td>{{ answer.improvement|default:'Por definir' }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p class="muted">Todavía no se han registrado brechas.</p>{% endif %}
+  </section>
+  <section class="panel spaced"><h2>Historial reciente de cierre</h2>{% include 'guide/history.html' %}</section>
+{% else %}<p class="empty">Todavía no hay organizaciones registradas.</p>{% endif %}
+<p class="muted footnote">Los estados corresponden a una autoevaluación académica.</p>
+{% endblock %}

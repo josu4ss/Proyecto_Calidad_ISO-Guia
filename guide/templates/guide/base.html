@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ISO-Guía 29110{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'guide/app.css' %}">
+</head>
+<body>
+  <a class="skip" href="#principal">Ir al contenido</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="{% url 'library' %}"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>ISO-Guía <b>29110</b></span></a>
+      <nav aria-label="Principal" class="primary-nav">
+        <a href="{% url 'library' %}" {% if request.resolver_match.url_name == 'library' or request.resolver_match.url_name == 'standard' %}aria-current="page"{% endif %}>Biblioteca</a>
+        <a href="{% url 'family_map' %}" {% if request.resolver_match.url_name == 'family_map' %}aria-current="page"{% endif %}>Mapa de la familia</a>
+        <a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Tablero</a>
+      </nav>
+      <div class="session-nav">
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="button button-minor">Salir<span class="user-name"> · {{ user.username }}</span></button></form>
+        {% else %}
+          <a class="button button-minor" href="{% url 'login' %}">Iniciar sesión</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="shell main" id="principal">
+    {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><div class="shell"><strong>ISO-Guía 29110</strong><span>Proyecto académico · Aseguramiento de la Calidad del Software</span></div></footer>
+</body>
+</html>

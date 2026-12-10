@@ -1,0 +1,8 @@
+{% extends 'guide/base.html' %}
+{% block title %}Iniciar sesión | ISO-Guía 29110{% endblock %}
+{% block content %}
+<div class="narrow">
+  <header class="page-heading"><h1>Iniciar sesión</h1><p>Accede al tablero y a las evaluaciones.</p></header>
+  <form method="post" class="panel form-panel">{% csrf_token %}{{ form.as_div }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button button-primary" type="submit">Entrar</button></form>
+</div>
+{% endblock %}

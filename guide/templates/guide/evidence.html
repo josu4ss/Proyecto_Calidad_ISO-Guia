@@ -1,0 +1,2 @@
+{% if item.kind == 'link' %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.description|default:'Consultar evidencia' }}<span class="sr-only"> (nueva pestaña)</span></a>
+{% else %}<a href="{% url 'evidence_download' item.pk %}">{{ item.description|default:item.filename }}</a>{% endif %}

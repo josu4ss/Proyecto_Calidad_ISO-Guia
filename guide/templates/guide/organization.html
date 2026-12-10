@@ -1,0 +1,10 @@
+{% extends 'guide/base.html' %}
+{% block title %}Registrar organización | ISO-Guía 29110{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'dashboard' %}">Tablero</a>
+<div class="narrow">
+  <header class="page-heading"><h1>Registrar organización</h1><p>También puedes registrar un proyecto como unidad a evaluar.</p></header>
+  <form method="post" class="panel form-panel">{% csrf_token %}{{ form.as_div }}<button class="button button-primary" type="submit">Registrar</button></form>
+  <datalist id="profiles"><option value="Entrada"><option value="Básico"><option value="Intermedio"><option value="Avanzado"><option value="Prestación de servicios"></datalist>
+</div>
+{% endblock %}

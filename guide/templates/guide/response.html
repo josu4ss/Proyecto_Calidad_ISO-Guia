@@ -1,0 +1,13 @@
+{% extends 'guide/base.html' %}
+{% block title %}Editar {{ answer.code }} | ISO-Guía 29110{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'evaluation' answer.evaluation_id %}#item-{{ answer.pk }}">Volver a la evaluación</a>
+<header class="page-heading"><div class="overline"><span class="code">{{ answer.code }}</span><span>{{ answer.section_title }}</span></div><h1>Editar respuesta</h1><p>{{ answer.statement }}</p></header>
+<div class="detail-layout">
+  <form method="post" enctype="multipart/form-data" class="panel form-panel">{% csrf_token %}{{ form.as_div }}<button class="button button-primary" type="submit">Guardar respuesta</button></form>
+  <aside class="panel side-box"><h2>Evidencias del ítem</h2><p>{{ answer.expected }}</p>
+    {% for item in evidences %}<div class="evidence-row">{% include 'guide/evidence.html' %}<form method="post" action="{% url 'evidence_delete' item.pk %}">{% csrf_token %}<button class="button button-minor" type="submit" aria-label="Eliminar {{ item.description|default:item.filename|default:'evidencia' }}">Eliminar</button></form></div>
+    {% empty %}<p class="muted">Sin evidencias adjuntas.</p>{% endfor %}
+  </aside>
+</div>
+{% endblock %}

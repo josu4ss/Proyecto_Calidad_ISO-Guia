@@ -1,0 +1,35 @@
+{% extends 'guide/base.html' %}
+{% block title %}Evaluación de {{ evaluation.standard_code }} | ISO-Guía 29110{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'dashboard' %}?organizacion={{ evaluation.organization_id }}">Tablero</a>
+<header class="page-heading heading-row"><div>
+  <div class="overline"><span class="code">{{ evaluation.standard_code }}</span><span>{% if evaluation.closed_at %}Cerrada el {{ evaluation.closed_at|date:'d/m/Y' }}{% else %}Borrador{% endif %}</span></div>
+  <h1>{{ evaluation.standard_title }}</h1><p>{{ evaluation.organization_name }} · {{ evaluation.evaluator_name }}</p>
+  {% if evaluation.checklist_basis %}<p class="muted">Base de la lista: {{ evaluation.checklist_basis }}</p>{% endif %}
+</div><a class="button button-minor" href="{% url 'evaluation_export' evaluation.pk %}">Exportar a Excel</a></header>
+<div class="summary-strip"><strong>{{ score.display }}</strong><span>{{ score.state }}</span><span>{{ score.evaluated }} de {{ score.total }} ítems evaluados</span><span>{{ score.excluded }} no aplican</span></div>
+{% if can_edit %}<div class="eval-actions"><p class="muted">Cada botón guarda un resultado. Abre «Editar detalles» para agregar una evidencia o acción de mejora.</p>
+  <form action="{% url 'evaluation_close' evaluation.pk %}" method="post">{% csrf_token %}<button type="submit" class="button button-minor">Cerrar evaluación</button></form>
+</div>{% endif %}
+{% for process in processes %}<section class="process">
+  <div class="catalog-heading"><h2>{{ process.name }}</h2><span class="badge">{{ process.score.display }} · {{ process.score.state }}</span></div>
+  {% for section in process.sections %}<div class="activity">
+    <h3><span class="code">{{ section.code }}</span> {{ section.title }}</h3>
+    {% for answer in section.answers %}<article class="answer" id="item-{{ answer.pk }}">
+      <div class="answer-content"><span class="code">{{ answer.code }}</span><h4>{{ answer.statement }}</h4>
+        <p><strong>Evidencia esperada</strong> {{ answer.expected }} · {{ answer.role }}</p>
+        {% if answer.responsible or answer.date %}<p class="muted">{{ answer.responsible|default:'Responsable por asignar' }}{% if answer.date %} · {{ answer.date|date:'d/m/Y' }}{% endif %}</p>{% endif %}
+        {% if answer.observation %}<p class="preserve">{{ answer.observation }}</p>{% endif %}
+        {% if answer.improvement %}<p class="preserve"><strong>Mejora</strong> {{ answer.improvement }}</p>{% endif %}
+        {% if answer.evidence.all %}<ul class="evidence-list">{% for item in answer.evidence.all %}<li>{% include 'guide/evidence.html' %}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="answer-actions">
+        <span class="badge status-{{ answer.value|default:'pending' }}">{{ answer.get_value_display|default:'Sin evaluar' }}</span>
+        {% if can_edit %}<form action="{% url 'response_edit' answer.pk %}" method="post" class="choice-list" aria-label="Resultado {{ answer.code }}">{% csrf_token %}
+          {% for value, label in choices %}<button type="submit" name="quick" value="{{ value }}" aria-pressed="{% if answer.value == value %}true{% else %}false{% endif %}" aria-label="{{ label }} · {{ answer.code }}">{{ label }}</button>{% endfor %}
+        </form><a href="{% url 'response_edit' answer.pk %}" class="small-link" aria-label="Editar detalles de {{ answer.code }}">Editar detalles</a>{% endif %}
+      </div>
+    </article>{% endfor %}
+  </div>{% endfor %}
+</section>{% endfor %}
+{% endblock %}
