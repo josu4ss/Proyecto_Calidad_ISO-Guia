@@ -1,0 +1,11 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+{% block form_top %}
+  {{ block.super }}
+  <div class="messagelist">
+    <div class="info">
+      ¿Tienes el catálogo completo de esta familia? Puedes importar el archivo JSON con sus normas y listas desde aquí.
+      <a href="{% url 'admin:guide_family_import_catalog' %}">Importar catálogo ISO</a>
+    </div>
+  </div>
+{% endblock %}

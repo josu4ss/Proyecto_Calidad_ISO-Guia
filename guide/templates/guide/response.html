@@ -1,5 +1,5 @@
 {% extends 'guide/base.html' %}
-{% block title %}Editar {{ answer.code }} | ISO-Guía 29110{% endblock %}
+{% block title %}Editar {{ answer.code }} | ISO-Guía{% endblock %}
 {% block content %}
 <a class="back" href="{% url 'evaluation' answer.evaluation_id %}#item-{{ answer.pk }}">Volver a la evaluación</a>
 <header class="page-heading"><div class="overline"><span class="code">{{ answer.code }}</span><span>{{ answer.section_title }}</span></div><h1>Editar respuesta</h1><p>{{ answer.statement }}</p></header>

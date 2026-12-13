@@ -13,9 +13,17 @@ powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 powershell -ExecutionPolicy Bypass -File .\iniciar.ps1
 ```
 
-Abre [ISO-Guía en el equipo local](http://127.0.0.1:8000/). En **Iniciar sesión**, usa el usuario `docente` y la contraseña `ISO-Guia-Demo-29110!`. La cuenta es de prueba y tiene el rol Evaluador. El tablero muestra las evaluaciones ficticias de Nodo Andino.
+Abre [ISO-Guía en el equipo local](http://127.0.0.1:8000/). La instalación de demostración crea estas cuentas:
 
-Para explorar **Administración**, crea tu propia cuenta:
+| Perfil | Usuario | Contraseña |
+| --- | --- | --- |
+| Evaluador | `docente` | `ISO-Guia-Demo-29110!` |
+| Consultor | `consultor` | `ISO-Guia-Consulta-29110!` |
+| Administrador | `admin-demo` | `ISO-Guia-Admin-Demo!` |
+
+Son credenciales locales para pruebas académicas; no las uses en una instalación publicada. El tablero del Evaluador muestra las evaluaciones ficticias de Nodo Andino.
+
+Si prefieres una cuenta administrativa propia en lugar de `admin-demo`, crea un superusuario:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py createsuperuser
@@ -34,14 +42,52 @@ python manage.py runserver 127.0.0.1:8000
 
 Si tienes la carpeta `wheels/` del ZIP, usa `python -m pip install --no-index --find-links wheels -r requirements.txt`. Para trabajo con datos propios inicia una instalación limpia con `instalar.ps1 -SinDemo` en Windows, o con `manage.py inicializar` en los demás sistemas.
 
-## Recorrido
+## Perfiles y flujos de trabajo
 
-1. **Biblioteca.** Busca por palabra o código y abre una ficha. El mapa conecta los grupos de documentos con sus fichas. Cada ficha enlaza al catálogo oficial e indica el tipo de acceso.
-2. **Evaluación.** Registra una organización desde el tablero. En una ficha elige la organización, abre la lista y marca uno de los cuatro resultados. **Editar detalles** permite adjuntar archivo o enlace y registrar responsable, fecha, observaciones y una acción de mejora.
-3. **Tablero.** Revisa cumplimiento ponderado, avances por norma y proceso, acciones de mejora e historial. Abre una evaluación para descargar el Excel o cerrarla con los ítems ya marcados.
-4. **Administración.** Gestiona familias, normas, apartados, ítems y usuarios. Asigna al usuario el grupo **Evaluador** o **Consultor**. El administrador usa la cuenta con permisos administrativos.
+La demostración incluye las cuentas y contraseñas de la tabla anterior. En instalaciones existentes, ejecuta `python manage.py inicializar --demo` para agregar las cuentas demo que falten. El comando no cambia la contraseña de una cuenta que ya existía.
 
-El catálogo está disponible para consulta pública. Las evaluaciones, sus evidencias y las exportaciones requieren una sesión iniciada. El rol Consultor tiene lectura. El rol Evaluador agrega organizaciones y trabaja en evaluaciones abiertas. Este proyecto tiene un único espacio de trabajo compartido entre las cuentas.
+### Evaluador
+
+**Cuenta demo:** `docente` · `ISO-Guia-Demo-29110!`
+
+1. Inicia sesión en la página principal. El tablero muestra la organización de ejemplo y sus resultados.
+2. Para empezar un caso propio, pulsa **Registrar organización** y completa nombre, tamaño del equipo y perfil.
+3. Ve a **Biblioteca**, busca la norma que quieres evaluar y abre su ficha. En **Lista de verificación**, selecciona la organización y pulsa **Abrir lista de verificación**.
+4. En cada ítem, marca el resultado. Los botones guardan la respuesta. En **Editar detalles** puedes completar responsable, fecha, observación, acción de mejora y una evidencia mediante archivo o enlace.
+5. Cuando todos los ítems estén respondidos, cierra la evaluación. Si el resultado es 100 %, adjunta evidencia a cada ítem con puntuación máxima. El cierre queda en el historial.
+6. Desde el tablero o la evaluación consulta brechas y exporta el reporte a Excel.
+
+Puede crear organizaciones y editar cualquier evaluación abierta del espacio compartido. No administra el catálogo ni las cuentas.
+
+### Consultor
+
+**Cuenta demo:** `consultor` · `ISO-Guia-Consulta-29110!`
+
+1. Inicia sesión y abre **Tablero**.
+2. Selecciona una organización para consultar sus indicadores, evaluaciones recientes, historial y acciones de mejora.
+3. Abre una evaluación para revisar respuestas y evidencias. Puede descargar evidencias y exportar el reporte a Excel.
+4. Usa **Biblioteca** y **Mapa de la familia** para consultar las fichas y normas disponibles.
+
+Es un perfil de solo lectura: no puede registrar organizaciones, iniciar ni editar evaluaciones, ni administrar cuentas o catálogo.
+
+### Administrador
+
+**Cuenta demo:** `admin-demo` · `ISO-Guia-Admin-Demo!`
+
+1. Entra a `/admin/` con una cuenta administrativa.
+2. Para crear una familia manualmente, abre **Familias → Añadir**. Escribe una categoría por línea en el formato `clave | Nombre`, por ejemplo `gestion | Gestión`.
+3. Abre **Normas → Añadir**, selecciona familia y tipo, y completa la ficha. Puedes definir la escala de respuesta y los umbrales con las líneas que explica el formulario.
+4. Añade los apartados en el formulario de la norma. Guarda; luego abre cada apartado y añade sus ítems.
+5. Para cargar una familia preparada, abre **Familias → Importar catálogo JSON**. El importador valida el archivo y ofrece sincronizar registros coincidentes sin borrar ítems.
+6. En **Usuarios**, crea cuentas y asigna el grupo **Evaluador** o **Consultor**. Para conceder Administración, activa los permisos de personal y superusuario solo en la cuenta que corresponda.
+
+El administrador puede gestionar familias, normas, apartados, ítems y usuarios. También puede usar las funciones del sistema. El perfil administrativo se determina por los permisos de Django; no es un grupo llamado “Administrador”.
+
+### Acceso y datos compartidos
+
+La Biblioteca y las fichas de normas son públicas. El tablero, las evaluaciones, las evidencias y las exportaciones requieren iniciar sesión. La aplicación usa un único espacio de trabajo compartido: los usuarios autenticados pueden consultar las organizaciones disponibles, según los permisos de su perfil.
+
+Las credenciales publicadas son solo para la demostración local. No las uses en una instalación accesible desde una red o Internet; crea cuentas y contraseñas propias para ese caso.
 
 ## Indicador e historial
 
@@ -68,6 +114,8 @@ La ficha del Perfil Básico muestra la edición vigente de 2025. Su lista acadé
 | `guide/models.py`, `migrations/`, `data/` | Modelo, persistencia y catálogo inicial |
 | `docs/` | Fuentes editables de la documentación y guion de exposición |
 | `output/` | PDFs, reporte de ejemplo e instalador |
+
+Para integrar otras familias, consulta [Integrar otra familia ISO](docs/catalogos-extensibles.md). Los catálogos se validan con `manage.py inicializar --catalog <archivo.json> --check` y se incorporan con el mismo comando sin `--check`.
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py check

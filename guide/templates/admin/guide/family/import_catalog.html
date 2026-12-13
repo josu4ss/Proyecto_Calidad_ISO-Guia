@@ -1,0 +1,22 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label='guide' %}">ISO-Guía</a>
+  &rsaquo; <a href="{% url 'admin:guide_family_changelist' %}">Familias</a>
+  &rsaquo; {{ title }}
+</div>
+{% endblock %}
+{% block content %}
+<p>Importa un catálogo JSON de una familia. El archivo se valida antes de escribir datos.</p>
+<form method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row">
+    <input type="submit" value="Validar e importar" class="default">
+    <a href="{% url 'admin:guide_family_changelist' %}" class="button cancel-link">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

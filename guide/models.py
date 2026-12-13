@@ -9,6 +9,7 @@ validate_web_url = URLValidator(schemes=["https", "http"])
 class Family(models.Model):
     name = models.CharField("nombre", max_length=120, unique=True)
     description = models.TextField("descripción")
+    document_types = models.JSONField("tipos de documento", default=list, blank=True)
 
     class Meta:
         ordering = ["name"]
@@ -19,12 +20,6 @@ class Family(models.Model):
 
 
 class Standard(models.Model):
-    class Kind(models.TextChoices):
-        OVERVIEW = "vision", "Visión general"
-        PROFILES = "perfiles", "Perfiles"
-        ASSESSMENT = "evaluacion", "Evaluación y certificación"
-        GUIDES = "guias", "Guías de aplicación"
-
     class Access(models.TextChoices):
         FREE = "gratuito", "Gratuito"
         PAID = "pago", "De pago"
@@ -37,7 +32,8 @@ class Standard(models.Model):
     edition = models.CharField("edición", max_length=45)
     edition_note = models.TextField("notas de edición", blank=True)
     checklist_basis = models.CharField("base de la lista", max_length=140, blank=True)
-    kind = models.CharField("tipo", max_length=16, choices=Kind)
+    scoring_scheme = models.JSONField("esquema de evaluación", default=dict, blank=True)
+    kind = models.CharField("tipo", max_length=40)
     purpose = models.CharField("propósito", max_length=260)
     introduction = models.TextField("introducción")
     audience = models.CharField("audiencia", max_length=230)
@@ -54,7 +50,7 @@ class Standard(models.Model):
     class Meta:
         ordering = ["order", "code"]
         verbose_name = "norma"
-        constraints = [models.UniqueConstraint(fields=["family", "code"], name="unique_standard_code")]
+        constraints = [models.UniqueConstraint(fields=["family", "code", "edition"], name="unique_standard_code_edition")]
 
     def __str__(self):
         return f"{self.code} · {self.title}"
@@ -116,6 +112,7 @@ class Evaluation(models.Model):
     standard_title = models.CharField(max_length=180)
     standard_edition = models.CharField(max_length=45)
     checklist_basis = models.CharField(max_length=140, blank=True)
+    scoring_scheme = models.JSONField(default=dict, blank=True)
     organization_name = models.CharField(max_length=130)
     organization_profile = models.CharField(max_length=100)
     organization_team_size = models.PositiveSmallIntegerField()

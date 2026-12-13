@@ -1,0 +1,52 @@
+{
+  "family": {
+    "name": "Familia ISO de prueba",
+    "description": "Catálogo ficticio para probar la importación.",
+    "document_types": [
+      {"key": "gestion", "label": "Gestión"}
+    ]
+  },
+  "standards": [
+    {
+      "slug": "iso-demo-9000-2026",
+      "code": "ISO-DEMO-9000",
+      "iso": 900000,
+      "title": "Norma demostrativa",
+      "edition": "2026",
+      "kind": "gestion",
+      "purpose": "Probar el catálogo configurable.",
+      "introduction": "Contenido ficticio para probar la importación y evaluación.",
+      "audience": "Equipo de pruebas",
+      "profiles": "No aplica",
+      "contents": ["Planificación", "Revisión"],
+      "access": "gratuito",
+      "sections": [
+        {
+          "process": "Gestión",
+          "code": "G.1",
+          "title": "Planificación",
+          "items": [
+            ["G.1.1", "¿Se definió el alcance de prueba?", "Alcance documentado", "Responsable"],
+            ["G.1.2", "¿Se revisaron los resultados?", "Registro de revisión", "Revisor"]
+          ]
+        }
+      ],
+      "scoring_scheme": {
+        "responses": [
+          {"code": "OK", "label": "Completo", "weight": 1},
+          {"code": "PA", "label": "Parcial", "weight": 0.5},
+          {"code": "NO", "label": "Pendiente", "weight": 0},
+          {"code": "NA", "label": "No aplica", "weight": 0, "excluded": true}
+        ],
+        "thresholds": [
+          {"minimum": 0, "label": "Inicial"},
+          {"minimum": 50, "label": "En progreso"},
+          {"minimum": 80, "label": "Avanzado"},
+          {"minimum": 100, "label": "Completo"}
+        ],
+        "unstarted_label": "No iniciado",
+        "excluded_label": "No aplica"
+      }
+    }
+  ]
+}

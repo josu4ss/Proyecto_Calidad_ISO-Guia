@@ -10,7 +10,15 @@ Abre **Mapa de la familia** y selecciona una norma para ver su ficha. En la fich
 
 ## Iniciar sesión y registrar una organización
 
-En la instalación de demostración, selecciona **Iniciar sesión** y usa el usuario `docente` y la contraseña `ISO-Guia-Demo-29110!`. Se abre el tablero con Nodo Andino (ejemplo).
+En la instalación de demostración puedes iniciar sesión con una de estas cuentas:
+
+| Perfil | Usuario | Contraseña |
+| --- | --- | --- |
+| Evaluador | `docente` | `ISO-Guia-Demo-29110!` |
+| Consultor | `consultor` | `ISO-Guia-Consulta-29110!` |
+| Administrador | `admin-demo` | `ISO-Guia-Admin-Demo!` |
+
+Se abre el tablero con Nodo Andino (ejemplo). Estas cuentas son únicamente para la demostración local.
 
 Para un nuevo caso, selecciona **Registrar organización**. Indica el nombre del equipo, empresa o proyecto, el número de personas y el perfil objetivo. Selecciona **Registrar**.
 

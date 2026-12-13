@@ -1,5 +1,5 @@
 {% extends 'guide/base.html' %}
-{% block title %}Mapa de la familia | ISO-Guía 29110{% endblock %}
+{% block title %}Mapa de la familia | ISO-Guía{% endblock %}
 {% block content %}
 <a class="back" href="{% url 'library' %}{% if family %}?familia={{ family.pk }}{% endif %}">Biblioteca</a>
 <header class="page-heading"><h1>Mapa de la familia</h1>{% if family %}<p>{{ family.description }}</p>{% endif %}</header>

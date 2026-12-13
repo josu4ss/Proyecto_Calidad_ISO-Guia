@@ -1,4 +1,5 @@
 from collections import defaultdict
+from decimal import Decimal
 from io import BytesIO
 from unicodedata import combining, normalize
 
@@ -17,7 +18,7 @@ from django.views.decorators.http import require_POST, require_safe
 from .forms import OrganizationForm, ResponseForm
 from .models import Evaluation, Evidence, Family, Organization, Response, Standard
 from .reports import evaluation_workbook
-from .services import grouped_results, start_evaluation, summarize
+from .services import grouped_results, response_choices, scoring_scheme, start_evaluation, summarize, summarize_mixed
 
 
 def evaluator_required(view):
@@ -27,7 +28,20 @@ def evaluator_required(view):
 def catalog_family(families, value):
     if value and value.isdecimal() and len(value) < 12:
         return next((family for family in families if family.pk == int(value)), None)
-    return families[0] if families else None
+    return next((family for family in families if family.name == "ISO/IEC 29110"), families[0] if families else None)
+
+
+def selected_catalog_family(request, families):
+    requested = request.GET.get("familia")
+    family = catalog_family(families, requested) if requested else None
+    if family is None:
+        remembered = request.session.get("catalog_family_id")
+        family = next((candidate for candidate in families if candidate.pk == remembered), None)
+    if family is None:
+        family = catalog_family(families, None)
+    if family:
+        request.session["catalog_family_id"] = family.pk
+    return family
 
 
 def search_text(value):
@@ -37,15 +51,16 @@ def search_text(value):
 @require_safe
 def library(request):
     families = list(Family.objects.all())
-    family = catalog_family(families, request.GET.get("familia"))
+    family = selected_catalog_family(request, families)
     query = request.GET.get("q", "").strip()[:120]
     standards = list(Standard.objects.filter(family=family, active=True))
     words = search_text(query).split()
-    groups = {code: {"label": label, "standards": []} for code, label in Standard.Kind.choices}
+    groups = {entry["key"]: {"label": entry["label"], "standards": []}
+              for entry in (family.document_types if family else [])}
     for standard in standards:
         searchable = search_text(" ".join((standard.code, standard.title, standard.introduction, standard.profiles,
                                            standard.contents, standard.audience, standard.purpose)))
-        if all(word in searchable for word in words):
+        if all(word in searchable for word in words) and standard.kind in groups:
             groups[standard.kind]["standards"].append(standard)
     return render(request, "guide/library.html", {"families": families, "family": family, "query": query,
                   "groups": groups, "total": len(standards), "found": sum(len(g["standards"]) for g in groups.values())})
@@ -54,16 +69,17 @@ def library(request):
 @require_safe
 def family_map(request):
     families = list(Family.objects.all())
-    family = catalog_family(families, request.GET.get("familia"))
+    family = selected_catalog_family(request, families)
     standards = list(Standard.objects.filter(family=family, active=True))
-    groups = [{"label": label, "standards": [standard for standard in standards if standard.kind == kind]}
-              for kind, label in Standard.Kind.choices]
+    groups = [{"label": entry["label"], "standards": [standard for standard in standards if standard.kind == entry["key"]]}
+              for entry in (family.document_types if family else [])]
     return render(request, "guide/map.html", {"family": family, "groups": groups})
 
 
 @require_safe
 def standard_detail(request, slug):
     standard = get_object_or_404(Standard.objects.select_related("family"), slug=slug, active=True)
+    request.session["catalog_family_id"] = standard.family_id
     organization = None
     history = []
     if request.user.is_authenticated:
@@ -85,7 +101,7 @@ def selected_organization(request, organizations):
 
 def evaluation_history(evaluations):
     evaluations = evaluations.prefetch_related(Prefetch("responses", queryset=Response.objects.only("evaluation", "value", "order")))
-    return [{"evaluation": evaluation, "score": summarize(a.value for a in evaluation.responses.all())}
+    return [{"evaluation": evaluation, "score": summarize((a.value for a in evaluation.responses.all()), evaluation.scoring_scheme)}
             for evaluation in evaluations]
 
 
@@ -102,15 +118,23 @@ def dashboard(request):
             latest.setdefault(evaluation.standard_id, evaluation)
         answers = list(Response.objects.filter(evaluation__in=latest.values()).select_related("evaluation__standard"))
         by_evaluation = defaultdict(list)
-        by_process = defaultdict(list)
+        by_process_evaluation = defaultdict(list)
         for answer in answers:
             by_evaluation[answer.evaluation_id].append(answer.value)
-            by_process[answer.process].append(answer.value)
+            by_process_evaluation[(answer.process, answer.evaluation_id)].append(answer.value)
         context.update(
-            score=summarize(answer.value for answer in answers),
-            rows=[{"evaluation": e, "score": summarize(by_evaluation[e.pk])} for e in latest.values()],
-            processes=[{"name": process, "score": summarize(values)} for process, values in by_process.items()],
-            gaps=[answer for answer in answers if answer.value in (Response.Value.PARTIAL, Response.Value.FAILS)],
+            score=summarize_mixed((by_evaluation[e.pk], e.scoring_scheme) for e in latest.values()),
+            rows=[{"evaluation": e, "score": summarize(by_evaluation[e.pk], e.scoring_scheme)} for e in latest.values()],
+            processes=[{"name": process, "score": summarize_mixed(
+                (values, next(e.scoring_scheme for e in latest.values() if e.pk == evaluation_id))
+                for (name, evaluation_id), values in by_process_evaluation.items() if name == process)}
+                for process in dict.fromkeys(name for name, _ in by_process_evaluation)],
+            gaps=[answer for answer in answers if any(
+                entry["code"] == answer.value and not entry.get("excluded") and
+                Decimal(str(entry.get("weight", 0))) < max(
+                    Decimal(str(row.get("weight", 0))) for row in scoring_scheme(answer.evaluation.scoring_scheme)["responses"]
+                    if not row.get("excluded"))
+                for entry in scoring_scheme(answer.evaluation.scoring_scheme)["responses"])],
             history=evaluation_history(Evaluation.objects.filter(organization=organization, closed_at__isnull=False)
                                        .order_by("-closed_at", "-pk")[:12]),
             catalog_count=Standard.objects.filter(active=True).count(),
@@ -154,8 +178,12 @@ def editable(request, evaluation):
 def evaluation_detail(request, pk):
     evaluation = get_object_or_404(Evaluation.objects.select_related("standard", "organization"), pk=pk)
     responses = list(evaluation.responses.prefetch_related(Prefetch("evidence", queryset=Evidence.objects.defer("payload"))))
-    return render(request, "guide/evaluation.html", {"evaluation": evaluation, "choices": Response.Value.choices,
-                  "score": summarize(a.value for a in responses), "processes": list(grouped_results(responses)),
+    labels = dict(response_choices(evaluation.scoring_scheme))
+    for answer in responses:
+        answer.value_label = labels.get(answer.value, "Sin evaluar")
+    return render(request, "guide/evaluation.html", {"evaluation": evaluation, "choices": response_choices(evaluation.scoring_scheme),
+                  "score": summarize((a.value for a in responses), evaluation.scoring_scheme),
+                  "processes": list(grouped_results(responses, evaluation.scoring_scheme)),
                   "can_edit": editable(request, evaluation)})
 
 
@@ -167,11 +195,15 @@ def evaluation_close(request, pk):
     if evaluation.closed_at:
         return redirect("evaluation", pk=pk)
     responses = evaluation.responses.all()
-    score = summarize(responses.values_list("value", flat=True))
+    score = summarize(responses.values_list("value", flat=True), evaluation.scoring_scheme)
     if score.evaluated < score.total:
         messages.error(request, "Marca todos los ítems antes de cerrar la evaluación.")
-    elif score.state == "Conforme" and responses.filter(value="C", evidence__isnull=True).exists():
-        messages.error(request, "Adjunta evidencia en cada ítem conforme antes de cerrar al 100 %.")
+    elif score.percentage == 100 and responses.filter(
+        value__in=[entry["code"] for entry in scoring_scheme(evaluation.scoring_scheme)["responses"]
+                   if not entry.get("excluded") and Decimal(str(entry.get("weight", 0))) == max(
+                       Decimal(str(row.get("weight", 0))) for row in scoring_scheme(evaluation.scoring_scheme)["responses"]
+                       if not row.get("excluded"))], evidence__isnull=True).exists():
+        messages.error(request, "Adjunta evidencia en cada ítem con puntuación máxima antes de cerrar al 100 %.")
     else:
         evaluation.closed_at = timezone.now()
         evaluation.save(update_fields=["closed_at"])
@@ -197,14 +229,16 @@ def response_form(request, pk):
         raise PermissionDenied
     if request.method == "POST" and "quick" in request.POST:
         value = request.POST["quick"]
-        if value not in Response.Value.values:
+        if value not in {code for code, _ in response_choices(answer.evaluation.scoring_scheme)}:
             return HttpResponseBadRequest("Resultado inválido.")
         answer.value = value
         answer.date = timezone.localdate()
         answer.save(update_fields=["value", "date"])
-        messages.success(request, f"{answer.code}: {answer.get_value_display()}.")
+        label = dict(response_choices(answer.evaluation.scoring_scheme)).get(value, value)
+        messages.success(request, f"{answer.code}: {label}.")
         return redirect(answer_url(answer))
-    form = ResponseForm(request.POST or None, request.FILES or None, instance=answer)
+    form = ResponseForm(request.POST or None, request.FILES or None, instance=answer,
+                        scoring_scheme=answer.evaluation.scoring_scheme)
     if request.method == "POST" and form.is_valid():
         form.save()
         file = form.cleaned_data["file"]

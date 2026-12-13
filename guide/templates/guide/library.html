@@ -1,5 +1,5 @@
 {% extends 'guide/base.html' %}
-{% block title %}Biblioteca | ISO-Guía 29110{% endblock %}
+{% block title %}Biblioteca | ISO-Guía{% endblock %}
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
@@ -24,7 +24,7 @@
     <form method="get" action="{% url 'library' %}" class="toolbar search-toolbar" role="search">
       {% if families|length > 1 %}
         <label class="sr-only" for="family">Familia</label>
-        <select id="family" name="familia">{% for candidate in families %}<option value="{{ candidate.pk }}" {% if candidate == family %}selected{% endif %}>{{ candidate.name }}</option>{% endfor %}</select>
+        <select id="family" name="familia" onchange="this.form.requestSubmit()">{% for candidate in families %}<option value="{{ candidate.pk }}" {% if candidate == family %}selected{% endif %}>{{ candidate.name }}</option>{% endfor %}</select>
       {% elif family %}<input type="hidden" name="familia" value="{{ family.pk }}">{% endif %}
       <label class="sr-only" for="q">Buscar por palabra o código</label>
       <input type="search" id="q" name="q" value="{{ query }}" maxlength="120" placeholder="Buscar por palabra o código…">

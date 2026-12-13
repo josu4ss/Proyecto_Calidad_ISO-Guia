@@ -1,5 +1,5 @@
 {% extends 'guide/base.html' %}
-{% block title %}Evaluación de {{ evaluation.standard_code }} | ISO-Guía 29110{% endblock %}
+{% block title %}Evaluación de {{ evaluation.standard_code }} | ISO-Guía{% endblock %}
 {% block content %}
 <a class="back" href="{% url 'dashboard' %}?organizacion={{ evaluation.organization_id }}">Tablero</a>
 <header class="page-heading heading-row"><div>
@@ -24,7 +24,7 @@
         {% if answer.evidence.all %}<ul class="evidence-list">{% for item in answer.evidence.all %}<li>{% include 'guide/evidence.html' %}</li>{% endfor %}</ul>{% endif %}
       </div>
       <div class="answer-actions">
-        <span class="badge status-{{ answer.value|default:'pending' }}">{{ answer.get_value_display|default:'Sin evaluar' }}</span>
+        <span class="badge status-{{ answer.value|default:'pending' }}">{{ answer.value_label }}</span>
         {% if can_edit %}<form action="{% url 'response_edit' answer.pk %}" method="post" class="choice-list" aria-label="Resultado {{ answer.code }}">{% csrf_token %}
           {% for value, label in choices %}<button type="submit" name="quick" value="{{ value }}" aria-pressed="{% if answer.value == value %}true{% else %}false{% endif %}" aria-label="{{ label }} · {{ answer.code }}">{{ label }}</button>{% endfor %}
         </form><a href="{% url 'response_edit' answer.pk %}" class="small-link" aria-label="Editar detalles de {{ answer.code }}">Editar detalles</a>{% endif %}

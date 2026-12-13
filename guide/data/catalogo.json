@@ -1,7 +1,13 @@
 {
   "family": {
     "name": "ISO/IEC 29110",
-    "description": "Perfiles de ciclo de vida para entidades muy pequeñas que desarrollan software o sistemas, o prestan servicios."
+    "description": "Perfiles de ciclo de vida para entidades muy pequeñas que desarrollan software o sistemas, o prestan servicios.",
+    "document_types": [
+      {"key": "vision", "label": "Visión general"},
+      {"key": "perfiles", "label": "Perfiles"},
+      {"key": "evaluacion", "label": "Evaluación y certificación"},
+      {"key": "guias", "label": "Guías de aplicación"}
+    ]
   },
   "standards": [
     {

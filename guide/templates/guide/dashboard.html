@@ -1,5 +1,5 @@
 {% extends 'guide/base.html' %}
-{% block title %}Tablero | ISO-Guía 29110{% endblock %}
+{% block title %}Tablero | ISO-Guía{% endblock %}
 {% block content %}
 <header class="page-heading heading-row"><div><h1>Tablero de aplicación</h1><p>Consulta el cumplimiento, las brechas y la evolución de cada organización.</p></div>
   {% if perms.guide.change_evaluation %}<a class="button button-minor" href="{% url 'organization_create' %}">Registrar organización</a>{% endif %}
