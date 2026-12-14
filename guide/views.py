@@ -1,10 +1,11 @@
 from collections import defaultdict
 from decimal import Decimal
+from functools import wraps
 from io import BytesIO
 from unicodedata import combining, normalize
 
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Prefetch
@@ -21,8 +22,19 @@ from .reports import evaluation_workbook
 from .services import grouped_results, response_choices, scoring_scheme, start_evaluation, summarize, summarize_mixed
 
 
+def is_evaluator(user):
+    return (user.is_authenticated and not user.is_staff and not user.is_superuser and
+            user.groups.filter(name="Evaluador").exists() and user.has_perm("guide.change_evaluation"))
+
+
 def evaluator_required(view):
-    return login_required(permission_required("guide.change_evaluation", raise_exception=True)(view))
+    @login_required
+    @wraps(view)
+    def wrapped(request, *args, **kwargs):
+        if not is_evaluator(request.user):
+            raise PermissionDenied
+        return view(request, *args, **kwargs)
+    return wrapped
 
 
 def catalog_family(families, value):
@@ -170,7 +182,7 @@ def evaluation_start(request, slug):
 
 
 def editable(request, evaluation):
-    return not evaluation.closed_at and request.user.has_perm("guide.change_evaluation")
+    return not evaluation.closed_at and is_evaluator(request.user)
 
 
 @login_required
